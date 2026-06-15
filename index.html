@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude AI Cost Guide — CapitaLand</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --navy:#004289;
+  --navy-dark:#002D5E;
+  --navy-deeper:#001D3D;
+  --navy-light:#E8F0F9;
+  --navy-pale:#F0F5FC;
+  --red:#CC2229;
+  --red-light:#FCEAEA;
+  --white:#FFFFFF;
+  --off:#F7F8FA;
+  --border:rgba(0,66,137,0.1);
+  --border2:rgba(0,66,137,0.2);
+  --text:#0D1B2E;
+  --muted:#4A607A;
+  --faint:#8FA3BC;
+  --green:#1A7A4A;
+  --green-bg:#E6F4ED;
+  --green-border:rgba(26,122,74,0.25);
+  --amber:#7A5200;
+  --amber-bg:#FDF5E6;
+  --r:12px;--r-sm:8px;
+}
+
+html,body{min-height:100vh;background:var(--off);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;line-height:1.5;}
+
+/* ── TOP BAR ── */
+.topbar{background:var(--navy-deeper);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.topbar-brand{display:flex;align-items:center;gap:10px;}
+.topbar-logo{width:34px;height:34px;border-radius:6px;background:var(--white);display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:6px;}
+.topbar-logo span{border-radius:2px;}
+.tl1,.tl4{background:var(--navy);}
+.tl2,.tl3{background:var(--red);}
+.topbar-title{font-size:15px;font-weight:700;color:var(--white);letter-spacing:-0.3px;}
+.topbar-sub{font-size:11px;color:rgba(255,255,255,0.45);margin-top:1px;}
+.topbar-chip{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.18);border-radius:20px;padding:5px 12px;font-size:11px;font-weight:500;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:6px;}
+.topbar-chip::before{content:"";width:6px;height:6px;border-radius:50%;background:#4ADE80;flex-shrink:0;}
+
+/* ── TABS ── */
+.tabs-wrap{background:var(--navy-dark);padding:0 24px;}
+.tabs-inner{max-width:800px;margin:0 auto;display:flex;}
+.tab-btn{cursor:pointer;border:none;background:transparent;padding:15px 20px;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:500;color:rgba(255,255,255,0.4);border-bottom:2px solid transparent;transition:all 0.18s;display:flex;align-items:center;gap:7px;}
+.tab-btn:hover{color:rgba(255,255,255,0.7);}
+.tab-btn.active{color:var(--white);border-bottom-color:var(--white);}
+
+/* ── LAYOUT ── */
+.view{display:none;}
+.view.active{display:block;animation:fadeUp 0.22s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+.wrap{max-width:800px;margin:0 auto;padding:32px 20px 72px;}
+
+/* ── SHARED ATOMS ── */
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--faint);margin-bottom:10px;}
+.chip{display:inline-flex;align-items:center;font-size:10px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;padding:2px 8px;border-radius:20px;line-height:1.7;}
+.chip-green{background:var(--green-bg);color:var(--green);border:1px solid var(--green-border);}
+.chip-navy{background:var(--navy-light);color:var(--navy);border:1px solid var(--border2);}
+.chip-amber{background:var(--amber-bg);color:var(--amber);border:1px solid rgba(122,82,0,0.2);}
+.chip-red{background:var(--red-light);color:var(--red);border:1px solid rgba(204,34,41,0.2);}
+.chip-gray{background:var(--off);color:var(--faint);border:1px solid var(--border);}
+
+
+/* ════════════════════════
+   INDIVIDUAL VIEW
+════════════════════════ */
+.ind-hero{margin-bottom:28px;}
+.ind-hero h1{font-size:clamp(22px,4vw,34px);font-weight:700;letter-spacing:-0.5px;line-height:1.2;margin-bottom:8px;}
+.ind-hero h1 em{font-style:normal;color:var(--navy);}
+.ind-hero p{font-size:14px;color:var(--muted);line-height:1.6;}
+
+/* task pills */
+.task-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;}
+.task-pill{cursor:pointer;border:1.5px solid var(--border2);border-radius:40px;background:var(--white);padding:9px 18px;font-size:13px;font-weight:500;color:var(--muted);transition:all 0.16s;display:flex;align-items:center;gap:7px;}
+.task-pill:hover{border-color:var(--navy);color:var(--navy);}
+.task-pill.active{background:var(--navy);color:var(--white);border-color:var(--navy);font-weight:600;}
+
+/* examples strip */
+.ex-strip{background:var(--white);border:1.5px solid var(--border);border-radius:var(--r-sm);padding:12px 16px;margin-bottom:20px;}
+.ex-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.09em;color:var(--faint);margin-bottom:7px;}
+.ex-list{display:flex;flex-direction:column;gap:4px;}
+.ex-item{font-size:12px;color:var(--muted);font-style:italic;padding:4px 10px;background:var(--off);border-radius:5px;border-left:2px solid var(--border2);}
+
+/* cost hero strip — navy */
+.cost-hero{
+  background:var(--navy-deeper);border-radius:var(--r);
+  padding:20px 24px;margin-bottom:20px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+}
+.ch-left .ch-eyebrow{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:rgba(255,255,255,0.38);margin-bottom:6px;}
+.ch-num{font-family:'DM Mono',monospace;font-size:52px;font-weight:500;color:var(--white);line-height:1;letter-spacing:-2px;}
+.ch-suffix{font-size:13px;color:rgba(255,255,255,0.45);margin-left:6px;}
+.ch-sub{font-size:12px;color:rgba(255,255,255,0.4);margin-top:6px;}
+.ch-right{text-align:right;flex-shrink:0;}
+.ch-badge{display:inline-block;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:600;color:rgba(255,255,255,0.8);margin-bottom:6px;}
+.ch-range{font-size:12px;color:rgba(255,255,255,0.38);line-height:1.5;}
+
+/* model rows */
+.model-rows{display:flex;flex-direction:column;gap:7px;}
+.m-row{
+  background:var(--white);border:1.5px solid var(--border);border-radius:var(--r);
+  padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  transition:border-color 0.15s;
+}
+.m-row:hover{border-color:var(--border2);}
+.m-row.rec{border-color:var(--navy);background:var(--navy-pale);}
+.m-row.legacy{opacity:0.4;}
+.m-left{}
+.m-name-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;}
+.m-name{font-size:14px;font-weight:700;color:var(--text);}
+.m-note{font-size:12px;color:var(--muted);}
+.m-right{text-align:right;flex-shrink:0;min-width:115px;}
+.m-cpp-lbl{font-size:10px;text-transform:uppercase;letter-spacing:0.07em;color:var(--faint);margin-bottom:3px;}
+.m-cpp{font-family:'DM Mono',monospace;font-size:26px;font-weight:500;line-height:1;}
+.m-cpp.cg{color:var(--green);}
+.m-cpp.ca{color:var(--amber);}
+.m-cpp.cr{color:var(--red);}
+.m-month{font-size:11px;color:var(--muted);margin-top:5px;padding-top:5px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:4px;}
+.m-month strong{font-family:'DM Mono',monospace;font-weight:500;color:var(--text);}
+
+.ind-footnote{margin-top:20px;background:var(--white);border:1.5px solid var(--border);border-radius:var(--r-sm);padding:13px 16px;font-size:12px;color:var(--muted);line-height:1.7;}
+.ind-footnote strong{color:var(--text);}
+
+
+/* ════════════════════════
+   ADMIN VIEW
+════════════════════════ */
+.adm-hero{margin-bottom:24px;}
+.adm-hero h1{font-size:clamp(20px,3.5vw,30px);font-weight:700;letter-spacing:-0.4px;line-height:1.2;margin-bottom:8px;}
+.adm-hero p{font-size:14px;color:var(--muted);line-height:1.6;}
+
+/* sliders */
+.sliders{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px;}
+@media(max-width:500px){.sliders{grid-template-columns:1fr;}}
+.sl-box{background:var(--white);border:1.5px solid var(--border);border-radius:var(--r);padding:16px 18px;}
+.sl-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;}
+.sl-lbl{font-size:12px;color:var(--muted);}
+.sl-val{font-family:'DM Mono',monospace;font-size:28px;font-weight:500;color:var(--navy);}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:3px;background:var(--border2);border-radius:2px;outline:none;cursor:pointer;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--navy);cursor:pointer;}
+.sl-ends{display:flex;justify-content:space-between;font-size:10px;color:var(--faint);margin-top:4px;}
+
+/* effort pills */
+.eff-pills{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:20px;}
+.eff-pill{cursor:pointer;border:1.5px solid var(--border2);border-radius:40px;background:var(--white);padding:8px 16px;font-size:12px;font-weight:500;color:var(--muted);transition:all 0.15s;font-family:'Plus Jakarta Sans',sans-serif;}
+.eff-pill:hover{border-color:var(--navy);color:var(--navy);}
+.eff-pill.active{background:var(--navy);color:var(--white);border-color:var(--navy);font-weight:600;}
+
+/* GRAND TOTAL — navy panel */
+.grand{background:var(--navy-deeper);border-radius:var(--r);padding:24px 28px;margin-bottom:18px;}
+.grand-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:rgba(255,255,255,0.35);margin-bottom:6px;}
+.grand-num{font-family:'DM Mono',monospace;font-size:clamp(44px,8vw,72px);font-weight:500;color:var(--white);line-height:1;letter-spacing:-2px;margin-bottom:4px;}
+.grand-sub{font-size:13px;color:rgba(255,255,255,0.38);margin-bottom:22px;}
+
+/* 3-cell breakdown inside grand panel */
+.grand-cells{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(255,255,255,0.08);border-radius:10px;overflow:hidden;}
+@media(max-width:480px){.grand-cells{grid-template-columns:1fr;}}
+.gc{background:rgba(0,0,0,0.2);padding:13px 16px;text-align:center;}
+.gc-lbl{font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.3);margin-bottom:5px;}
+.gc-num{font-family:'DM Mono',monospace;font-size:20px;font-weight:500;color:var(--white);}
+.gc-note{font-size:11px;color:rgba(255,255,255,0.28);margin-top:3px;}
+
+/* bar */
+.grand-bar{height:5px;border-radius:3px;overflow:hidden;display:flex;margin-top:14px;gap:2px;}
+.gb-seat{height:100%;background:#4A9EF0;border-radius:2px;transition:width 0.4s;}
+.gb-api{height:100%;background:var(--red);border-radius:2px;transition:width 0.4s;}
+.grand-legend{display:flex;gap:14px;margin-top:6px;}
+.gl-item{display:flex;align-items:center;gap:5px;font-size:11px;color:rgba(255,255,255,0.3);}
+.gl-dot{width:8px;height:4px;border-radius:2px;}
+
+/* scope toggle */
+.scope-row{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
+.sc-lbl{font-size:13px;font-weight:600;color:var(--faint);cursor:pointer;transition:color 0.15s;}
+.sc-lbl.on{color:var(--navy);}
+.sw{position:relative;display:inline-block;width:40px;height:22px;}
+.sw input{opacity:0;width:0;height:0;}
+.sw-t{position:absolute;cursor:pointer;inset:0;background:var(--border2);border-radius:11px;transition:0.2s;border:1.5px solid var(--border2);}
+.sw-t:before{content:"";position:absolute;width:16px;height:16px;border-radius:50%;left:2px;top:2px;background:var(--faint);transition:0.2s;}
+input:checked + .sw-t{background:var(--navy);}
+input:checked + .sw-t:before{transform:translateX(18px);background:var(--white);}
+.sc-detail{font-size:11px;color:var(--faint);margin-left:auto;}
+
+/* model table */
+.adm-rows{display:flex;flex-direction:column;gap:6px;}
+.adm-row{
+  display:flex;align-items:center;gap:14px;
+  background:var(--white);border:1.5px solid var(--border);border-radius:var(--r);
+  padding:13px 16px;transition:border-color 0.15s;
+}
+.adm-row.rec{border-color:var(--navy);background:var(--navy-pale);}
+.adm-row.legacy{opacity:0.35;}
+.adm-name-col{flex:0 0 200px;}
+.adm-name{font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.adm-note{font-size:11px;color:var(--muted);line-height:1.4;}
+.adm-bar-col{flex:1;display:flex;align-items:center;gap:8px;}
+.adm-track{flex:1;height:5px;background:var(--off);border-radius:3px;overflow:hidden;}
+.adm-fill{height:100%;border-radius:3px;transition:width 0.4s;}
+.adm-pct{font-size:10px;color:var(--faint);min-width:28px;text-align:right;font-family:'DM Mono',monospace;}
+.adm-cost-col{text-align:right;flex-shrink:0;min-width:110px;}
+.adm-scope-lbl{font-size:10px;text-transform:uppercase;letter-spacing:0.06em;color:var(--faint);margin-bottom:2px;}
+.adm-big{font-family:'DM Mono',monospace;font-size:20px;font-weight:500;}
+.adm-big.cg{color:var(--green);}
+.adm-big.ca{color:var(--amber);}
+.adm-big.cr{color:var(--red);}
+.adm-per{font-size:11px;color:var(--faint);font-family:'DM Mono',monospace;margin-top:2px;}
+
+@media(max-width:640px){.adm-bar-col{display:none;}.adm-name-col{flex:1;}}
+
+.footnote{margin-top:22px;background:var(--white);border:1.5px solid var(--border);border-radius:var(--r-sm);padding:13px 16px;font-size:12px;color:var(--muted);line-height:1.7;}
+.footnote strong{color:var(--text);}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-brand">
+    <div class="topbar-logo">
+      <span class="tl1"></span><span class="tl2"></span>
+      <span class="tl3"></span><span class="tl4"></span>
+    </div>
+    <div>
+      <div class="topbar-title">Claude AI Cost Guide</div>
+      <div class="topbar-sub">CapitaLand Group · Internal Reference</div>
+    </div>
+  </div>
+  <div class="topbar-chip">Enterprise Plan</div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-wrap">
+  <div class="tabs-inner">
+    <button class="tab-btn active" id="btn-ind" onclick="switchView('ind')">
+      👤 My cost per prompt
+    </button>
+    <button class="tab-btn" id="btn-adm" onclick="switchView('adm')">
+      🏢 Organisation total
+    </button>
+  </div>
+</div>
+
+
+<!-- ════ INDIVIDUAL VIEW ════ -->
+<div class="view active" id="view-ind">
+<div class="wrap">
+
+  <div class="ind-hero">
+    <h1>What does one prompt <em>cost me?</em></h1>
+    <p>Pick your task type. See the real cost per message.</p>
+  </div>
+
+  <div class="eyebrow">What are you working on?</div>
+  <div class="task-pills" id="task-pills"></div>
+
+  <div class="ex-strip" id="ex-strip">
+    <div class="ex-label">Examples</div>
+    <div class="ex-list" id="ex-list"></div>
+  </div>
+
+  <div class="cost-hero" id="cost-hero">
+    <div class="ch-left">
+      <div class="ch-eyebrow">Minimum cost per prompt · Sonnet 4.6</div>
+      <div style="display:flex;align-items:baseline;">
+        <span class="ch-num" id="ch-num">$0.07</span>
+        <span class="ch-suffix">per prompt</span>
+      </div>
+      <div class="ch-sub" id="ch-sub">20 prompts/day = <strong style="color:rgba(255,255,255,0.8);" id="ch-monthly">$30.80</strong>/month</div>
+    </div>
+    <div class="ch-right">
+      <div class="ch-badge">✓ Sonnet 4.5 / 4.6 — Best middle-ground</div>
+      <div class="ch-range" id="ch-range">Range across all models:<br>$0.02 – $0.24</div>
+    </div>
+  </div>
+
+  <div class="eyebrow">Cost per prompt — all models</div>
+  <div class="model-rows" id="model-rows"></div>
+
+  <div class="ind-footnote">
+    <strong>Costs shown are base prices</strong> — one message sent, one reply received. Actual costs can increase significantly with: chained or multi-step workflows (each step incurs full prompt cost); higher effort tasks than selected; or extended thinking/reasoning modes. &nbsp;<strong>Why these figures?</strong> Every API call carries hidden overhead — system instructions, conversation history, reply framing. A short question is 7,000–10,000 tokens behind the scenes. Figures calibrated to ~$0.07 minimum observed on the CapitaLand Enterprise deployment. &nbsp;Prices as of June 2026.
+  </div>
+
+</div>
+</div>
+
+
+<!-- ════ ADMIN VIEW ════ -->
+<div class="view" id="view-adm">
+<div class="wrap">
+
+  <div class="adm-hero">
+    <h1>Organisation cost estimator</h1>
+    <p>Total monthly spend = flat seat licences + per-prompt API usage. Adjust below.</p>
+  </div>
+
+  <div class="sliders">
+    <div class="sl-box">
+      <div class="sl-top">
+        <span class="sl-lbl">👥 Staff using Claude</span>
+        <span class="sl-val" id="sl-staff">50</span>
+      </div>
+      <input type="range" id="rng-staff" min="5" max="500" value="50" step="5">
+      <div class="sl-ends"><span>5</span><span>500</span></div>
+    </div>
+    <div class="sl-box">
+      <div class="sl-top">
+        <span class="sl-lbl">💬 Prompts per person / day</span>
+        <span class="sl-val" id="sl-ppd">20</span>
+      </div>
+      <input type="range" id="rng-ppd" min="5" max="100" value="20" step="5">
+      <div class="sl-ends"><span>5</span><span>100</span></div>
+    </div>
+  </div>
+
+  <div class="eyebrow">What are staff mainly using Claude for?</div>
+  <div class="eff-pills" id="eff-pills"></div>
+
+  <!-- GRAND TOTAL PANEL -->
+  <div class="grand">
+    <div class="grand-lbl">Total monthly cost — whole organisation</div>
+    <div class="grand-num" id="grand-num">$4,080</div>
+    <div class="grand-sub" id="grand-sub">50 staff · Sonnet 4.6 · Quick Q&amp;A</div>
+
+    <div class="grand-cells">
+      <div class="gc">
+        <div class="gc-lbl">Seat licences</div>
+        <div class="gc-num" id="gc-seat">$1,000</div>
+        <div class="gc-note" id="gc-seat-note">50 users × $20/mo</div>
+      </div>
+      <div class="gc">
+        <div class="gc-lbl">API usage</div>
+        <div class="gc-num" id="gc-api">$3,080</div>
+        <div class="gc-note" id="gc-api-note">22,000 prompts · Sonnet 4.6</div>
+      </div>
+      <div class="gc">
+        <div class="gc-lbl">Per user / month</div>
+        <div class="gc-num" id="gc-per">$81.60</div>
+        <div class="gc-note">seat + API</div>
+      </div>
+    </div>
+
+    <div class="grand-bar">
+      <div class="gb-seat" id="gb-seat" style="width:25%;"></div>
+      <div class="gb-api"  id="gb-api"  style="width:75%;"></div>
+    </div>
+    <div class="grand-legend">
+      <div class="gl-item"><div class="gl-dot" style="background:#4A9EF0;"></div>Seat licence</div>
+      <div class="gl-item"><div class="gl-dot" style="background:#CC2229;"></div>API usage</div>
+    </div>
+  </div>
+
+  <!-- SCOPE + MODEL TABLE -->
+  <div class="scope-row">
+    <span class="sc-lbl on" id="sc-per" onclick="setScope(false)">Per user</span>
+    <label class="sw"><input type="checkbox" id="sc-chk" onchange="renderAdm()"><span class="sw-t"></span></label>
+    <span class="sc-lbl" id="sc-org" onclick="setScope(true)">Whole organisation</span>
+    <span class="sc-detail" id="sc-detail"></span>
+  </div>
+
+  <div class="adm-rows" id="adm-rows"></div>
+
+  <div class="footnote">
+    <strong>Seat licence:</strong> $20/user/month — flat fee billed regardless of usage. &nbsp;<strong>API usage:</strong> costs shown are base prices per prompt. Actual spend increases with: chained workflows (multiple steps); tasks requiring more reasoning than effort tier selected; or extended thinking modes. &nbsp;<strong>Working days:</strong> 22/month assumed. &nbsp;Prices as of June 2026.
+  </div>
+
+</div>
+</div>
+
+
+<script>
+const SEAT = 20;
+
+const TASKS = [
+  { id:'low',    icon:'💬', label:'Quick Q&A',
+    examples:['"Summarise this paragraph in 3 bullets"','"What does IRR stand for?"','"Reword this sentence formally"'],
+    inT:7000, outT:3000 },
+  { id:'medium', icon:'✉️', label:'Email / Short doc',
+    examples:['"Draft a reply to this tenant complaint"','"Summarise today\'s meeting notes"','"Review this 2-page memo"'],
+    inT:15000, outT:6000 },
+  { id:'high',   icon:'📊', label:'Report / Analysis',
+    examples:['"Analyse this 15-page property report"','"Write an investment proposal"','"Extract key risks from this fund update"'],
+    inT:40000, outT:15000 },
+  { id:'max',    icon:'🔬', label:'Large doc / Research',
+    examples:['"Review a 60-page acquisition agreement"','"Compare clauses across 3 lease contracts"','"Synthesise findings from 5 reports"'],
+    inT:152000, outT:48000 },
+];
+
+const MODELS = [
+  { name:'Haiku 4.5',          inR:1,  outR:5,  chip:'Fastest',        chipC:'chip-navy',  rec:false, legacy:false, note:'High-volume simple tasks. Cheapest and fastest.' },
+  { name:'Sonnet 4.5 / 4.6',  inR:3,  outR:15, chip:'Best middle-ground', chipC:'chip-green', rec:true,  legacy:false, note:'Smart, fast, great value. Handles most professional tasks well.' },
+  { name:'Opus 4.6 / 4.7 / 4.8', inR:5, outR:25, chip:'Frontier',     chipC:'chip-amber', rec:false, legacy:false, note:'Top reasoning. Complex analysis, large documents, agentic work.' },
+  { name:'Fable 5',            inR:10, outR:50, chip:'Most capable',   chipC:'chip-red',   rec:false, legacy:false, note:'Mythos-class — a tier above Opus. Best for hardest long-horizon tasks.' },
+  { name:'Opus 3',             inR:15, outR:75, chip:'Legacy',         chipC:'chip-gray',  rec:false, legacy:true,  note:'Previous generation. 3× more expensive than Opus 4.x. Do not use.' },
+];
+
+let selTask='low', selEff='low', staff=50, ppd=20;
+
+function cpp(m, t){ return (t.inT/1e6)*m.inR + (t.outT/1e6)*m.outR; }
+function fU(n){
+  if(n<0.001) return '<$0.001';
+  if(n<0.01)  return '$'+n.toFixed(4);
+  if(n<0.1)   return '$'+n.toFixed(3);
+  if(n<10)    return '$'+n.toFixed(2);
+  if(n<10000) return '$'+Math.round(n).toLocaleString();
+  return '$'+Math.round(n/1000).toLocaleString()+'K';
+}
+function fB(n){
+  if(n<1)     return '$'+n.toFixed(2);
+  if(n<100)   return '$'+n.toFixed(1);
+  if(n<10000) return '$'+Math.round(n).toLocaleString();
+  return '$'+Math.round(n/1000).toLocaleString()+'K';
+}
+function cc(c){ if(c<0.1) return 'cg'; if(c<0.5) return 'ca'; return 'cr'; }
+
+/* ── INDIVIDUAL ── */
+function renderInd(){
+  const pills = document.getElementById('task-pills');
+  pills.innerHTML = '';
+  TASKS.forEach(t => {
+    const b = document.createElement('button');
+    b.className = 'task-pill' + (t.id===selTask ? ' active' : '');
+    b.innerHTML = `${t.icon} ${t.label}`;
+    b.onclick = () => { selTask = t.id; renderInd(); };
+    pills.appendChild(b);
+  });
+
+  const task = TASKS.find(t => t.id === selTask);
+
+  // examples
+  document.getElementById('ex-list').innerHTML =
+    task.examples.map(e => `<div class="ex-item">${e}</div>`).join('');
+
+  // cost hero
+  const ref = MODELS.find(m => m.rec);
+  const refCpp = cpp(ref, task);
+  const monthly20 = refCpp * 20 * 22;
+  const minCpp = Math.min(...MODELS.filter(m=>!m.legacy).map(m=>cpp(m,task)));
+  const maxCpp = Math.max(...MODELS.filter(m=>!m.legacy).map(m=>cpp(m,task)));
+
+  document.getElementById('ch-num').textContent = fU(refCpp);
+  document.getElementById('ch-monthly').textContent = fU(monthly20);
+  document.getElementById('ch-range').innerHTML =
+    `Range across all models:<br>${fU(minCpp)} – ${fU(maxCpp)}`;
+
+  // model rows
+  const rows = document.getElementById('model-rows');
+  rows.innerHTML = '';
+  MODELS.forEach(m => {
+    const c = cpp(m, task);
+    const m20 = c * 20 * 22;
+    const div = document.createElement('div');
+    div.className = 'm-row' + (m.rec?' rec':'') + (m.legacy?' legacy':'');
+    div.innerHTML = `
+      <div class="m-left">
+        <div class="m-name-row">
+          <span class="m-name">${m.name}</span>
+          <span class="chip ${m.chipC}">${m.chip}</span>
+          ${m.rec ? '<span class="chip chip-green">✓ Best choice</span>' : ''}
+          ${m.legacy ? '<span class="chip chip-gray">Avoid</span>' : ''}
+        </div>
+        <div class="m-note">${m.note}</div>
+      </div>
+      <div class="m-right">
+        <div class="m-cpp-lbl">Per prompt</div>
+        <div class="m-cpp ${cc(c)}">${fU(c)}</div>
+        <div class="m-month">20/day&nbsp;→&nbsp;<strong>${fU(m20)}</strong>/mo</div>
+      </div>`;
+    rows.appendChild(div);
+  });
+
+}
+
+/* ── ADMIN ── */
+function buildEffPills(){
+  const row = document.getElementById('eff-pills');
+  row.innerHTML = '';
+  TASKS.forEach(t => {
+    const b = document.createElement('button');
+    b.className = 'eff-pill' + (t.id===selEff ? ' active' : '');
+    b.innerHTML = `${t.icon} ${t.label}`;
+    b.onclick = () => { selEff = t.id; buildEffPills(); renderAdm(); };
+    row.appendChild(b);
+  });
+}
+
+function setScope(org){
+  document.getElementById('sc-chk').checked = org;
+  renderAdm();
+}
+
+function renderAdm(){
+  const task = TASKS.find(t => t.id === selEff);
+  const isOrg = document.getElementById('sc-chk').checked;
+  const totalPrompts = staff * ppd * 22;
+  const perUserPrompts = ppd * 22;
+  const ref = MODELS.find(m => m.rec);
+  const refCpp = cpp(ref, task);
+
+  document.getElementById('sl-staff').textContent = staff;
+  document.getElementById('sl-ppd').textContent = ppd;
+
+  // Grand total (always org-wide in the hero)
+  const seatTotal = staff * SEAT;
+  const apiTotal  = refCpp * totalPrompts;
+  const grand     = seatTotal + apiTotal;
+  const perUser   = grand / staff;
+
+  document.getElementById('grand-num').textContent = fB(grand);
+  document.getElementById('grand-sub').textContent =
+    `${staff} staff · Sonnet 4.6 · ${task.label}`;
+  document.getElementById('gc-seat').textContent = fB(seatTotal);
+  document.getElementById('gc-seat-note').textContent = `${staff} users × $${SEAT}/mo`;
+  document.getElementById('gc-api').textContent = fB(apiTotal);
+  document.getElementById('gc-api-note').textContent =
+    `${totalPrompts.toLocaleString()} prompts · Sonnet 4.6`;
+  document.getElementById('gc-per').textContent = fB(perUser);
+
+  const seatPct = Math.round(seatTotal / grand * 100);
+  document.getElementById('gb-seat').style.width = seatPct + '%';
+  document.getElementById('gb-api').style.width  = (100 - seatPct) + '%';
+
+  // Scope labels
+  document.getElementById('sc-per').className = 'sc-lbl' + (isOrg ? '' : ' on');
+  document.getElementById('sc-org').className = 'sc-lbl' + (isOrg ? ' on' : '');
+  const promptsTable = isOrg ? totalPrompts : perUserPrompts;
+  document.getElementById('sc-detail').textContent = isOrg
+    ? `${staff.toLocaleString()} staff × ${ppd} prompts × 22 days = ${totalPrompts.toLocaleString()} prompts/mo`
+    : `${ppd} prompts/day × 22 days = ${perUserPrompts.toLocaleString()} prompts/mo`;
+
+  // Model table
+  const maxCost = Math.max(...MODELS.map(m => cpp(m,task) * promptsTable));
+  const adm = document.getElementById('adm-rows');
+  adm.innerHTML = '';
+  MODELS.forEach(m => {
+    const c    = cpp(m, task);
+    const tot  = c * promptsTable;
+    const pct  = maxCost > 0 ? Math.round(tot / maxCost * 100) : 0;
+    const fill = m.legacy ? '#CC2229' : m.rec ? '#004289' : 'rgba(0,66,137,0.18)';
+    const div  = document.createElement('div');
+    div.className = 'adm-row' + (m.rec?' rec':'') + (m.legacy?' legacy':'');
+    div.innerHTML = `
+      <div class="adm-name-col">
+        <div class="adm-name">
+          ${m.name}
+          <span class="chip ${m.chipC}">${m.chip}</span>
+        </div>
+        <div class="adm-note">${m.note}</div>
+      </div>
+      <div class="adm-bar-col">
+        <div class="adm-track"><div class="adm-fill" style="width:${pct}%;background:${fill};"></div></div>
+        <span class="adm-pct">${pct}%</span>
+      </div>
+      <div class="adm-cost-col">
+        <div class="adm-scope-lbl">${isOrg ? 'Total org' : 'Per user'} · API only</div>
+        <div class="adm-big ${cc(c)}">${fB(tot)}</div>
+        <div class="adm-per">${fU(c)} / prompt</div>
+      </div>`;
+    adm.appendChild(div);
+  });
+}
+
+function switchView(v){
+  ['ind','adm'].forEach(id => {
+    document.getElementById('view-'+id).classList.toggle('active', id===v);
+    document.getElementById('btn-'+id).classList.toggle('active',  id===v);
+  });
+}
+
+document.getElementById('rng-staff').addEventListener('input', e => { staff = +e.target.value; renderAdm(); });
+document.getElementById('rng-ppd').addEventListener('input',   e => { ppd   = +e.target.value; renderAdm(); });
+
+renderInd();
+buildEffPills();
+renderAdm();
+</script>
+</body>
+</html>
